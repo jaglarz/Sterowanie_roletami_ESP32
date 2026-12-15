@@ -12,7 +12,7 @@ Celem pierwszego etapu (folder `01-rf-sniffer`) było przechwycenie sygnału z o
 
 W projekcie użyłem modułu E07-M1101D (CC1101) o maksymalnej mocy nadawczej 10 dBm. Moduł pracuje z napięciem 3,3 V, więc można go połączyć bezpośrednio z pinami ESP32-S3 bez dodatkowych konwerterów napięć. Układ działa w paśmie 433 MHz, które daje dobry zasięg wewnątrz budynku przy małym poborze prądu. Ponieważ z tej częstotliwości korzysta wiele prostych urządzeń domowych, jest tu sporo zakłóceń i program musi samodzielnie oddzielić właściwy sygnał od szumu.
 
-![Prototyp układu na płytce stykowej](docs/uklad_przod.jpg)
+<img src="docs/uklad_przod.jpg" alt="Prototyp układu na płytce stykowej" width="400">
 
 ## 2. Podłączenie modułu CC1101 do ESP32-S3
 
@@ -33,7 +33,7 @@ Układ CC1101 działa jak tłumacz fal radiowych na sygnał elektryczny. Mikroko
 
 ## 3. Etap 1: RF Sniffer (`01-rf-sniffer`)
 
-Kod źródłowy: [`nasluch_pilota.ino`](01-rf-sniffer/nasluch_pilota.ino)
+<img src="docs/uklad_polaczenia.jpg" alt="Połączenie przewodów między ESP32-S3 a E07-M1101D" width="500">
 
 ### Krok 1: Uruchomienie SPI i sprawdzenie, czy radio odpowiada
 
@@ -75,7 +75,7 @@ Znając dokładne czasy z pomiarów, napisałem w przerwaniu `odbierzImpuls()` p
 
 W pętli głównej `loop()` program bierze zebrane czasy parami (`czasy[i * 2]` oraz `czasy[i * 2 + 1]`). Jeśli pierwszy impuls w parze był dłuższy od drugiego, dopisuje do 64-bitowej zmiennej `kodHex` bit `1` (przez przesunięcie `kodHex <<= 1` i `kodHex |= 1ULL`), a jeśli krótszy — zostawia `0`. Ponieważ standardowe `Serial.print(..., HEX)` nie obsługuje liczb 64-bitowych i ucina zera wiodące, kod jest formatowany funkcją `sprintf` do pełnego zapisu szesnastkowego.
 
-![Wynik działania sniffera w Serial Monitorze](docs/nasluch.png)
+<img src="docs/nasluch.png" alt="Wynik działania sniffera w Serial Monitorze" width="750">
 
 ## 4. Wyniki analizy ramek z pilota Aluprof DC313
 
@@ -133,9 +133,9 @@ Domowy router przydziela urządzeniom adresy IP dynamicznie (przez DHCP), więc 
 1. Multicast DNS (`<ESPmDNS.h>` i `MDNS.begin("rolety")`): protokół mDNS pozwala urządzeniom w sieci domowej odnajdywać się bez udziału zewnętrznego serwera nazw. Gdy wpisuję w przeglądarce adres `http://rolety.local`, telefon lub komputer wysyła w sieć lokalną zapytanie grupowe, kto posługuje się tą nazwą. ESP32 nasłuchuje takich zapytań i odpowiada swoim aktualnym adresem IP. Dzięki temu strona otwiera się pod stałym adresem `http://rolety.local` niezależnie od tego, jaki numer IP przydzielił router.
 2. Nazwa hosta w lokalnym DNS routera (`WiFi.setHostname("rolety")`): podczas łączenia z siecią Wi-Fi płytka przedstawia się routerowi jako `rolety`. Większość domowych routerów zapisuje tę nazwę w swojej wewnętrznej tablicy DNS, co na wielu urządzeniach pozwala otworzyć panel również po wpisaniu samego `http://rolety/`.
 
-![Logi połączenia Wi-Fi i mDNS w konsoli](docs/konsola_www.png)
+<img src="docs/konsola_www.png" alt="Logi połączenia Wi-Fi i mDNS w konsoli" width="450">
 
-![Panel sterowania roletą w przeglądarce](docs/strona.png)
+<img src="docs/strona.png" alt="Panel sterowania roletą w przeglądarce" width="450">
 
 ### Działanie układu w praktyce
 
