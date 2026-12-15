@@ -29,11 +29,10 @@ Układ CC1101 działa jak tłumacz fal radiowych na sygnał elektryczny. Mikroko
 | 7 | MISO | GPIO 13 | Linia danych z CC1101 do ESP32-S3 (odbiór odpowiedzi) |
 | 8 | GDO2 | niepodłączony | Dodatkowy pin przerwań (niewykorzystany) |
 
-![Połączenie przewodów między ESP32-S3 a E07-M1101D](docs/uklad_polaczenia.jpg)
+<img src="docs/uklad_polaczenia.jpg" alt="Połączenie przewodów między ESP32-S3 a E07-M1101D" width="500">
 
 ## 3. Etap 1: RF Sniffer (`01-rf-sniffer`)
 
-<img src="docs/uklad_polaczenia.jpg" alt="Połączenie przewodów między ESP32-S3 a E07-M1101D" width="500">
 
 ### Krok 1: Uruchomienie SPI i sprawdzenie, czy radio odpowiada
 
