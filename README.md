@@ -2,7 +2,7 @@
 
 Projekt własnego sterownika do rolet Aluprof budowany od podstaw na mikrokontrolerze ESP32-S3 oraz module radiowym CC1101. Sniffer nie korzysta z gotowych bibliotek do obsługi sygnału radiowego. Powstał na bazie wbudowanego interfejsu `<SPI.h>`, konfiguracji rejestrów oraz przerwań sprzętowych.
 
-Celem pierwszego etapu (folder `01-rf-sniffer`) było przechwycenie sygnału z oryginalnego pilota do sterowania roletami Aluprof DC313, zrozumienie jego budowy i wyciągnięcie dokładnych czasów impulsów, które w drugim etapie posłużyły do budowy nadajnika sterowanego przez stronę WWW.
+Celem pierwszego etapu (folder `01-rf-sniffer`) było przechwycenie sygnału z oryginalnego pilota do sterowania roletami Aluprof DC313, zrozumienie jego budowy i wyciągnięcie dokładnych czasów impulsów, które w drugim etapie posłużyły do budowy nadajnika sterowanego przez stronę www.
 
 ## 1. Wykorzystany sprzęt
 
@@ -139,7 +139,11 @@ Domowy router przydziela urządzeniom adresy IP dynamicznie (przez DHCP), więc 
 
 ### Działanie układu w praktyce
 
-https://github.com/user-attachments/assets/film_dzialanie.mp4
+
+
+https://github.com/user-attachments/assets/6155f869-9031-4982-a791-49e634f3d337
+
+
 
 ## 6. Wnioski z drugiego etapu
 
@@ -147,11 +151,3 @@ https://github.com/user-attachments/assets/film_dzialanie.mp4
 * **Bezpieczne zarządzanie stanem TX:** Pilnowanie powrotu do stanu `SIDLE` (`0x36`) zarówno po inicjalizacji, jak i po każdym wysłaniu ramki zapobiega ciągłemu nadawaniu fali nośnej i zakłócaniu pracy oryginalnego pilota. Przebywanie w stanie SIDLE jest też bezpieczne dla samego modułu CC1101 i zużywa bardzo niewielkie ilości energii.
 * **Przekierowanie HTTP 303 w sterowaniu sprzętem:** Oddzielenie adresu wykonującego akcję (`/up`, `/stop`, `/down`) od widoku strony głównej (`/`) za pomocą przekierowania `303` to prosty sposób na uniknięcie przypadkowego ponownego uruchomienia rolety przy odświeżeniu karty w przeglądarce.
 
-## 7. Wykonane etapy i plany rozwoju
-
-* [x] Połączenie sprzętowe i weryfikacja SPI z CC1101
-* [x] Pomiar surowych czasów, napisanie filtra szumów i zdekodowanie 40-bitowych ramek
-* [x] Implementacja trybu nadawania (TX) odtwarzającego zmierzone czasy impulsów
-* [x] Stworzenie lokalnego serwera WWW na ESP32-S3 z obsługą mDNS (`http://rolety.local`)
-* [ ] Rozbudowa interfejsu WWW o obsługę wielu kanałów (rolet) oraz sterowanie grupowe
-* [ ] Dodanie harmonogramów (timerów) otwierania i zamykania zapisywanych w pamięci nieulotnej ESP32
